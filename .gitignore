@@ -1,0 +1,39 @@
+# Environment variables
+.env
+.env.*
+!*.example
+
+# Node modules
+node_modules/
+
+# Vite build output
+dist/
+
+# Vite / tooling caches
+.vite/
+.cache/
+.eslintcache
+vite.config.ts.timestamp-*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Supabase CLI artifacts
+supabase/.temp
+supabase/.branches
+supabase/.studio
+supabase/migrations/.supabase
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# TypeScript
+*.tsbuildinfo
