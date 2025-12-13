@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import SignUp from './components/SignUp'
-import LogIn from './components/LogIn'
+import Signup from './components/Signup'
+import Login from './components/Login'
 import NotesList from './components/NotesList'
 import { getTokenLocal, setTokenLocal } from './api'
 

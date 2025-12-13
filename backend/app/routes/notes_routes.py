@@ -3,7 +3,7 @@ from ..auth import get_current_user
 from ..database import supabase
 from ..schemas import NoteCreate, NoteUpdate
 
-router = APIRouter(prefix="/notes")
+router = APIRouter(prefix="/notes", redirect_slashes=False)
 
 @router.get('/')
 def list_notes(user: dict = Depends(get_current_user)):
@@ -34,7 +34,7 @@ def get_note(note_id: str, user: dict = Depends(get_current_user)):
 
 @router.put('/{note_id}')
 def update_note(note_id: str, note: NoteUpdate, user: dict = Depends(get_current_user)):
-    updates = {k: for v in k, v in note.dict().items() if v is not None}
+    updates = {k: v for k, v in note.dict().items() if v is not None}
     res = supabase.table('notes').update(updates).eq('id', note_id).eq('user_id', user.get('sub')).select('*').execute()
     if res.data:
         return res.data[0]

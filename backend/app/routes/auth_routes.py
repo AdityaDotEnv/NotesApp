@@ -7,7 +7,7 @@ router = APIRouter(prefix="/auth")
 @router.post('/signup')
 def signup(email: str, password: str):
     url = f"{SUPABASE_URL/auth/v1/signup}"
-    resp = requests.post(url, json={"email:" email, "password": password})
+    resp = requests.post(url, json={"email": email, "password": password})
     if resp.status_code >= 400:
         raise HTTPException(status_code=resp.status_code, detail = resp.json())
     return resp.json()
